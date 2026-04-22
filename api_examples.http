@@ -1,0 +1,50 @@
+### Health Check
+GET http://localhost:8000/
+
+### Start a new agent run (Code Review)
+POST http://localhost:8000/api/v1/run
+Content-Type: application/json
+
+{
+  "task": "Review this Python function for bugs: def calc(x,y): return x/y",
+  "goal": "Identify all issues and suggest improvements",
+  "success_criteria": "Must catch division by zero, suggest type hints, and improve naming",
+  "max_iterations": 5,
+  "quality_threshold": 0.85
+}
+
+### Start a new agent run (Writing Task)
+POST http://localhost:8000/api/v1/run
+Content-Type: application/json
+
+{
+  "task": "Summarize the key benefits of microservices architecture",
+  "goal": "Create a concise summary for technical decision-makers",
+  "success_criteria": "Must cover scalability, maintainability, and deployment flexibility in under 200 words",
+  "max_iterations": 4,
+  "quality_threshold": 0.80
+}
+
+### Get job status (replace {job_id} with actual job ID)
+GET http://localhost:8000/api/v1/jobs/550e8400-e29b-41d4-a716-446655440000
+
+### List all jobs
+GET http://localhost:8000/api/v1/jobs?limit=10
+
+### Get all lessons
+GET http://localhost:8000/api/v1/lessons?limit=50
+
+### Get lessons for specific task type
+GET http://localhost:8000/api/v1/lessons?task_type=review_this_python&limit=20
+
+### Get statistics
+GET http://localhost:8000/api/v1/stats
+
+### Get all task types
+GET http://localhost:8000/api/v1/task-types
+
+### Deactivate a specific lesson (replace {lesson_id})
+DELETE http://localhost:8000/api/v1/lessons/550e8400-e29b-41d4-a716-446655440000
+
+### Clear all lessons for a task type
+DELETE http://localhost:8000/api/v1/lessons/task-type/review_this_python
